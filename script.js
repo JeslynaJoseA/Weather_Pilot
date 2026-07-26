@@ -342,15 +342,14 @@ async function loadCapital(key, city, country, lat, lon, fallbackKey){
   }
 }
 
-loadCapital("ottawa", "Ottawa", "Canada", 45.4215, -75.6972, "Ottawa");
-loadCapital("washington", "Washington, D.C.", "United States", 38.9072, -77.0369, "Washington, D.C.");
-loadCapital("mexicocity", "Mexico City", "Mexico", 19.4326, -99.1332, "Mexico City");
-
-const input = document.getElementById("search-input");
-const btn = document.getElementById("search-btn");
-const resultBox = document.getElementById("search-result");
-const searchWrap = document.querySelector(".search-wrap");
-const dropdown = document.getElementById("country-dropdown");
+let input;
+let btn;
+let resultBox;
+let searchWrap;
+let dropdown;
+let gearBtn;
+let unitPanel;
+let unitOptions;
 
 function renderCountryDropdown(){
   const countries = [...new Set(DATASET.map(d => d.country))].sort((a, b) => a.localeCompare(b));
@@ -361,47 +360,67 @@ function renderCountryDropdown(){
     </div>
   `;
 }
-renderCountryDropdown();
-
-input.addEventListener("focus", () => dropdown.classList.add("open"));
-document.addEventListener("click", (e) => {
-  if(!searchWrap.contains(e.target)) dropdown.classList.remove("open");
-});
-dropdown.addEventListener("click", (e) => {
-  const item = e.target.closest(".country-dropdown-item");
-  if(!item) return;
-  input.value = item.dataset.value;
-  dropdown.classList.remove("open");
-  runSearch();
-});
-
-const gearBtn = document.getElementById("gear-btn");
-const unitPanel = document.getElementById("unit-panel");
-const unitOptions = document.querySelectorAll(".unit-option");
 
 function updateUnitButtonStates(){
   unitOptions.forEach(b => b.classList.toggle("active", b.dataset.unit === UNIT));
 }
-updateUnitButtonStates();
 
-gearBtn.addEventListener("click", (e) => {
-  e.stopPropagation();
-  unitPanel.classList.toggle("open");
-  gearBtn.classList.toggle("open", unitPanel.classList.contains("open"));
-});
-document.addEventListener("click", (e) => {
-  if(!unitPanel.contains(e.target) && e.target !== gearBtn){
+function attachEventListeners(){
+  input.addEventListener("focus", () => dropdown.classList.add("open"));
+  document.addEventListener("click", (e) => {
+    if(!searchWrap.contains(e.target)) dropdown.classList.remove("open");
+  });
+  dropdown.addEventListener("click", (e) => {
+    const item = e.target.closest(".country-dropdown-item");
+    if(!item) return;
+    input.value = item.dataset.value;
+    dropdown.classList.remove("open");
+    runSearch();
+  });
+
+  gearBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    unitPanel.classList.toggle("open");
+    gearBtn.classList.toggle("open", unitPanel.classList.contains("open"));
+  });
+  document.addEventListener("click", (e) => {
+    if(!unitPanel.contains(e.target) && e.target !== gearBtn){
+      unitPanel.classList.remove("open");
+      gearBtn.classList.remove("open");
+    }
+  });
+  unitOptions.forEach(b => b.addEventListener("click", () => {
+    UNIT = b.dataset.unit;
+    updateUnitButtonStates();
     unitPanel.classList.remove("open");
     gearBtn.classList.remove("open");
-  }
-});
-unitOptions.forEach(b => b.addEventListener("click", () => {
-  UNIT = b.dataset.unit;
+    reRenderAllCards();
+  }));
+
+  btn.addEventListener("click", runSearch);
+  input.addEventListener("keydown", (e) => { if(e.key === "Enter") runSearch(); });
+}
+
+function initApp(){
+  input = document.getElementById("search-input");
+  btn = document.getElementById("search-btn");
+  resultBox = document.getElementById("search-result");
+  searchWrap = document.querySelector(".search-wrap");
+  dropdown = document.getElementById("country-dropdown");
+  gearBtn = document.getElementById("gear-btn");
+  unitPanel = document.getElementById("unit-panel");
+  unitOptions = document.querySelectorAll(".unit-option");
+
+  renderCountryDropdown();
   updateUnitButtonStates();
-  unitPanel.classList.remove("open");
-  gearBtn.classList.remove("open");
-  reRenderAllCards();
-}));
+  attachEventListeners();
+
+  loadCapital("ottawa", "Ottawa", "Canada", 45.4215, -75.6972, "Ottawa");
+  loadCapital("washington", "Washington, D.C.", "United States", 38.9072, -77.0369, "Washington, D.C.");
+  loadCapital("mexicocity", "Mexico City", "Mexico", 19.4326, -99.1332, "Mexico City");
+}
+
+document.addEventListener("DOMContentLoaded", initApp);
 
 function showSearchLoading(query){
   resultBox.innerHTML = `
@@ -454,9 +473,6 @@ async function runSearch(){
     btn.textContent = originalLabel;
   }
 }
-
-btn.addEventListener("click", runSearch);
-input.addEventListener("keydown", (e) => { if(e.key === "Enter") runSearch(); });
 
 async function sendAIMessage(userMessage){
   const endpoint = "https://vibe-proxy-gqv4.onrender.com/v1/chat/completions";
