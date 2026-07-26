@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Pilot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="brand">Weather P<span class="dotless-i">&#305;<button id="gear-btn" class="i-gear" aria-label="Settings" type="button">&#9881;</button><div id="unit-panel" class="unit-panel">
+      <button class="unit-option" data-unit="C" type="button">&deg;C Celsius</button>
+      <button class="unit-option" data-unit="F" type="button">&deg;F Fahrenheit</button>
+    </div></span>lot</div>
+    <div class="tagline">Live conditions, anywhere on the map</div>
+  </header>
+
+  <p class="desc">
+    <b>Weather Pilot</b> checks the sky anywhere on Earth &mdash; India, Alaska, Zimbabwe,
+    wherever. Type a city below for live temperature, conditions, humidity, and wind.
+  </p>
+
+  <div class="search-wrap">
+    <div class="search-panel">
+      <input id="search-input" type="text" placeholder="Search any city or country&hellip; e.g. Lagos, Tokyo, Zimbabwe" />
+      <button id="search-btn">Check sky</button>
+    </div>
+    <div id="country-dropdown" class="country-dropdown"></div>
+  </div>
+  <div class="search-hint">Press enter or hit "Check sky" &mdash; try Miami, Nairobi, Dubai, Cairo, anywhere</div>
+
+  <div id="search-result"></div>
+
+  <div class="section-label">North America &mdash; capitals on watch</div>
+  <div class="grid" id="capital-grid">
+    <div class="card loading" data-key="ottawa">
+      <div class="card-top">
+        <div>
+          <div class="card-city">Ottawa</div>
+          <div class="card-country">Canada</div>
+        </div>
+        <div class="card-icon">&#8226;</div>
+      </div>
+      <div class="card-temp skel" style="width:50px;height:24px;margin-top:6px;"></div>
+      <div class="card-meta"><div class="skel" style="width:120px;"></div></div>
+    </div>
+
+    <div class="card loading" data-key="washington">
+      <div class="card-top">
+        <div>
+          <div class="card-city">Washington, D.C.</div>
+          <div class="card-country">United States</div>
+        </div>
+        <div class="card-icon">&#8226;</div>
+      </div>
+      <div class="card-temp skel" style="width:50px;height:24px;margin-top:6px;"></div>
+      <div class="card-meta"><div class="skel" style="width:120px;"></div></div>
+    </div>
+
+    <div class="card loading" data-key="mexicocity">
+      <div class="card-top">
+        <div>
+          <div class="card-city">Mexico City</div>
+          <div class="card-country">Mexico</div>
+        </div>
+        <div class="card-icon">&#8226;</div>
+      </div>
+      <div class="card-temp skel" style="width:50px;height:24px;margin-top:6px;"></div>
+      <div class="card-meta"><div class="skel" style="width:120px;"></div></div>
+    </div>
+  </div>
+
+  <footer>Live data when hosted with open internet access &middot; falls back to a real snapshot in sandboxed environments</footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
