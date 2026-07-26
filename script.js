@@ -7,7 +7,7 @@ function unitSuffix(){
   return UNIT === "F" ? "\u00b0F" : "\u00b0C";
 }
 
-function liveDateStr(lon){
+function liveDateStr(lon){ 
   const offsetHours = Math.round(lon / 15);
   const now = new Date();
   const utcMillis = now.getTime() + (now.getTimezoneOffset() * 60000);

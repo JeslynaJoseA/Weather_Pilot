@@ -214,7 +214,7 @@ header{text-align:center;margin-bottom:8px;}
   background:var(--bg-panel-hi, #16273e);
   border-left:1px solid var(--line);
   border-top:1px solid var(--line);
-  transform:rotate(45deg);
+  transform:rotate(45deg); 
 }
 .country-dropdown-label{
   font-family:'IBM Plex Mono', monospace;
